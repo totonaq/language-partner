@@ -1,0 +1,21 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.item h3 {
+  margin-bottom: var(--space-1);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}

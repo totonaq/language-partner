@@ -1,0 +1,24 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.correction {
+  margin-top: var(--space-1);
+}
+
+.said {
+  color: var(--color-danger);
+  text-decoration: line-through;
+}
+
+.corrected {
+  color: var(--color-success);
+  font-weight: 600;
+}
