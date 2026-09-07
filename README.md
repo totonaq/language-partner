@@ -6,8 +6,6 @@ AI-собеседник для практики разговорной речи 
 
 React + TypeScript + Vite (FSD) · Fastify + Drizzle + PostgreSQL · TanStack Query + Zustand · Claude API
 
-Полное описание архитектуры, конвенций и того, как здесь принято работать с ИИ-агентом — в [CLAUDE.md](./CLAUDE.md).
-
 ## Разработка
 
 ```bash

@@ -22,3 +22,5 @@ blob-report/
 .idea/
 
 .claude/scheduled_tasks.lock
+
+CLAUDE.md
