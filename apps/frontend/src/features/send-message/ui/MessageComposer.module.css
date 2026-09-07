@@ -1,0 +1,10 @@
+.composer {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.field {
+  flex: 1;
+  margin-bottom: 0;
+}

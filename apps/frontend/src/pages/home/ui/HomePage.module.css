@@ -1,0 +1,14 @@
+.hero {
+  text-align: center;
+  padding: var(--space-7) 0;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  max-width: 480px;
+  margin: 0 auto var(--space-6);
+}
