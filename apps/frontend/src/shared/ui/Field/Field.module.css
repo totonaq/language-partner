@@ -1,0 +1,22 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input {
+  font-weight: 400;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  transition: border-color var(--transition);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+}
