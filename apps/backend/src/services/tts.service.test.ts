@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { env } from "../env.js";
 
 const convertMock = vi.fn();
 
@@ -28,8 +29,11 @@ describe("synthesizeSpeech", () => {
     }
 
     expect(Buffer.concat(chunks)).toEqual(Buffer.from([1, 2, 3, 4]));
+    // Asserted against env rather than a literal id on purpose: the default
+    // voice is a deployment choice that has already changed once, and the
+    // behaviour under test is that the configured one gets forwarded.
     expect(convertMock).toHaveBeenCalledWith(
-      "21m00Tcm4TlvDq8ikWAM",
+      env.ELEVENLABS_VOICE_ID,
       expect.objectContaining({ text: "Hello", modelId: "eleven_flash_v2_5" }),
     );
   });
