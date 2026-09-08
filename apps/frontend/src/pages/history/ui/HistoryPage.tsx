@@ -1,5 +1,5 @@
-import { MistakeTracker } from "@/widgets/mistake-tracker";
-import { SessionHistoryList } from "@/widgets/session-history-list";
+import { MistakeTracker } from "./MistakeTracker";
+import { SessionHistoryList } from "./SessionHistoryList";
 import styles from "./HistoryPage.module.css";
 
 export function HistoryPage() {
