@@ -5,7 +5,7 @@ import { useCreateSession } from "@/entities/session";
 import { useUpdatePreferences } from "@/features/update-preferences";
 import { LevelSelect } from "@/features/assess-level";
 import { StrictnessToggle } from "@/features/toggle-strictness";
-import { ScenarioList, SCENARIOS } from "@/features/pick-scenario";
+import { ScenarioList } from "@/features/pick-scenario";
 import { Button } from "@/shared/ui";
 import styles from "./OnboardingPage.module.css";
 
@@ -42,19 +42,12 @@ export function OnboardingPage() {
   }
 
   function handleStartSession() {
-    const scenario = SCENARIOS.find((candidate) => candidate.id === scenarioId);
-    if (!scenario) {
+    if (scenarioId === null) {
       return;
     }
 
     createSession.mutate(
-      {
-        scenarioId: scenario.id,
-        scenarioTitle: scenario.title,
-        scenarioTopic: scenario.topic,
-        scenarioGoal: scenario.goal,
-        scenarioPersona: scenario.persona,
-      },
+      { scenarioId },
       { onSuccess: (session) => navigate(`/session/${session.id}`) },
     );
   }

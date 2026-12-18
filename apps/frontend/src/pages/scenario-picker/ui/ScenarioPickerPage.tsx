@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ScenarioList, SCENARIOS } from "@/features/pick-scenario";
+import { ScenarioList } from "@/features/pick-scenario";
 import { useCreateSession } from "@/entities/session";
 import { Button } from "@/shared/ui";
 import styles from "./ScenarioPickerPage.module.css";
@@ -12,19 +12,12 @@ export function ScenarioPickerPage() {
   const createSession = useCreateSession();
 
   function handleStart() {
-    const scenario = SCENARIOS.find((candidate) => candidate.id === scenarioId);
-    if (!scenario) {
+    if (scenarioId === null) {
       return;
     }
 
     createSession.mutate(
-      {
-        scenarioId: scenario.id,
-        scenarioTitle: scenario.title,
-        scenarioTopic: scenario.topic,
-        scenarioGoal: scenario.goal,
-        scenarioPersona: scenario.persona,
-      },
+      { scenarioId },
       {
         onSuccess: (session) => navigate(`/session/${session.id}`),
       },

@@ -8,22 +8,41 @@ import {
 import { findUserById } from "../repositories/users.repository.js";
 import { createMessage, findMessagesBySessionId } from "../repositories/messages.repository.js";
 import { anthropic } from "../lib/anthropic.js";
+import { findScenarioById } from "../config/scenarios.js";
 import type { sessionsTable } from "../db/schema/sessions.schema.js";
 
 export class SessionNotFoundError extends Error {}
 export class OnboardingIncompleteError extends Error {}
+export class UnknownScenarioError extends Error {}
 
 type StrictnessMode = (typeof sessionsTable.$inferInsert)["strictness"];
 
-export type CreateSessionInput = Omit<NewSession, "level" | "strictness">;
+// Only the id comes from the client. Everything that shapes the system
+// prompt (title/topic/goal/persona, level, strictness) is looked up
+// server-side, so a crafted request can't smuggle instructions into it.
+export type CreateSessionInput = Pick<NewSession, "userId" | "scenarioId">;
 
-export async function createSession(input: CreateSessionInput) {
-  const user = await findUserById(input.userId);
+export async function createSession({ userId, scenarioId }: CreateSessionInput) {
+  const scenario = findScenarioById(scenarioId);
+  if (!scenario) {
+    throw new UnknownScenarioError();
+  }
+
+  const user = await findUserById(userId);
   if (!user || user.level === null || user.strictness === null) {
     throw new OnboardingIncompleteError();
   }
 
-  return createSessionRow({ ...input, level: user.level, strictness: user.strictness });
+  return createSessionRow({
+    userId,
+    scenarioId: scenario.id,
+    scenarioTitle: scenario.title,
+    scenarioTopic: scenario.topic,
+    scenarioGoal: scenario.goal,
+    scenarioPersona: scenario.persona,
+    level: user.level,
+    strictness: user.strictness,
+  });
 }
 
 export async function listSessions(userId: string) {

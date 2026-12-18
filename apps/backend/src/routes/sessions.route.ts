@@ -8,16 +8,16 @@ import {
   streamReply,
   SessionNotFoundError,
   OnboardingIncompleteError,
+  UnknownScenarioError,
 } from "../services/sessions.service.js";
 import { env } from "../env.js";
 import { cefrLevelSchema, strictnessModeSchema } from "./preferences.schema.js";
 
+// Only the id: the scenario's title/topic/goal/persona go into Claude's
+// system prompt, so the service looks them up server-side (config/scenarios.ts)
+// rather than trusting whatever the client sends.
 const createSessionBodySchema = z.object({
   scenarioId: z.string(),
-  scenarioTitle: z.string(),
-  scenarioTopic: z.string(),
-  scenarioGoal: z.string(),
-  scenarioPersona: z.string(),
 });
 
 const sessionResponseSchema = z.object({
@@ -62,8 +62,11 @@ export const sessionsRoute: FastifyPluginAsync = async (app) => {
     },
     handler: async (request) => {
       try {
-        return await createSession({ userId: request.userId, ...request.body });
+        return await createSession({ userId: request.userId, scenarioId: request.body.scenarioId });
       } catch (error) {
+        if (error instanceof UnknownScenarioError) {
+          throw app.httpErrors.badRequest("Unknown scenario");
+        }
         if (error instanceof OnboardingIncompleteError) {
           throw app.httpErrors.badRequest(
             "Set your level and strictness before starting a session",

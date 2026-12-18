@@ -1,12 +1,11 @@
 import { httpClient } from "@/shared/api";
 import type { Session, SessionMessage, SessionReport } from "../model/types";
 
+// Only the id — the backend looks up the scenario's prompt fields
+// (title/topic/goal/persona) in its own catalog and never trusts them from
+// the client, since they end up in Claude's system prompt.
 export interface CreateSessionInput {
   scenarioId: string;
-  scenarioTitle: string;
-  scenarioTopic: string;
-  scenarioGoal: string;
-  scenarioPersona: string;
 }
 
 export function createSessionRequest(input: CreateSessionInput) {
