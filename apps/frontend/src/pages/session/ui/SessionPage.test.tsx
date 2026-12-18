@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useSession } from "@/entities/session";
-import { ConversationPanel } from "@/widgets/conversation-panel";
+import { ConversationPanel } from "./ConversationPanel";
 import { SessionPage } from "./SessionPage";
 
 vi.mock("@/entities/session", () => ({
@@ -10,7 +10,7 @@ vi.mock("@/entities/session", () => ({
   useEndSession: vi.fn(() => ({ mutate: vi.fn(), isPending: false })),
 }));
 
-vi.mock("@/widgets/conversation-panel", () => ({
+vi.mock("./ConversationPanel", () => ({
   ConversationPanel: vi.fn(() => <div>conversation-panel</div>),
 }));
 

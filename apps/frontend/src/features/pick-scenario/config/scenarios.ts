@@ -2,6 +2,11 @@ import type { Scenario } from "../model/types";
 
 // Static for the MVP — a curated starting list, not user-editable or
 // server-fetched (see root CLAUDE.md, section 1).
+//
+// Display copy only. The backend keeps the authoritative catalog
+// (apps/backend/src/config/scenarios.ts) and builds Claude's system prompt
+// from it; this side sends just the `id` when starting a session. Keep the
+// ids in sync — an id the backend doesn't know is rejected with 400.
 export const SCENARIOS: Scenario[] = [
   {
     id: "coffee-order",

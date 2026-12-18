@@ -9,9 +9,10 @@ export const sessionsTable = pgTable("sessions", {
   userId: uuid("user_id")
     .notNull()
     .references(() => usersTable.id, { onDelete: "cascade" }),
-  // Scenarios are a static, frontend-only catalog (see
-  // features/pick-scenario/config/scenarios.ts) — there's no scenarios
-  // table to reference, so the chosen scenario is snapshotted here as-is.
+  // Scenarios are a static, in-code catalog (src/config/scenarios.ts — the
+  // server's copy is authoritative, the client sends only the id) — there's
+  // no scenarios table to reference, so the chosen scenario is snapshotted
+  // here as-is, and old sessions keep the wording they were played with.
   scenarioId: text("scenario_id").notNull(),
   scenarioTitle: text("scenario_title").notNull(),
   scenarioTopic: text("scenario_topic").notNull(),

@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { useSession } from "@/entities/session";
 import { EndSessionButton } from "@/features/end-session";
 import { SpeakReplyToggle, useSpeakReply } from "@/features/speak-reply";
-import { ConversationPanel } from "@/widgets/conversation-panel";
+import { ConversationPanel } from "./ConversationPanel";
 import styles from "./SessionPage.module.css";
 
 export function SessionPage() {

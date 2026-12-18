@@ -50,7 +50,7 @@ describe("ScenarioPickerPage", () => {
     expect(screen.getByRole("button", { name: "Start session" })).toBeEnabled();
   });
 
-  it("creates a session with only the scenario fields and navigates to it on success", async () => {
+  it("creates a session from just the scenario id and navigates to it on success", async () => {
     const mutate = vi.fn((_input, options: { onSuccess: (session: { id: string }) => void }) => {
       options.onSuccess({ id: "s1" });
     });
@@ -66,12 +66,9 @@ describe("ScenarioPickerPage", () => {
     await user.click(screen.getByRole("button", { name: "Start session" }));
 
     expect(mutate).toHaveBeenCalledWith(
-      expect.objectContaining({ scenarioId: "coffee-order" }),
+      { scenarioId: "coffee-order" },
       expect.objectContaining({ onSuccess: expect.any(Function) }),
     );
-    const [input] = mutate.mock.calls[0]!;
-    expect(input).not.toHaveProperty("level");
-    expect(input).not.toHaveProperty("strictness");
     expect(navigateMock).toHaveBeenCalledWith("/session/s1");
   });
 });

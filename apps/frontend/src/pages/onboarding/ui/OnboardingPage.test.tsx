@@ -118,7 +118,7 @@ describe("OnboardingPage", () => {
     expect(mutate).toHaveBeenCalledWith({ strictness: "strict" });
   });
 
-  it("creates a session with only the scenario fields and navigates to it", async () => {
+  it("creates a session from just the scenario id and navigates to it", async () => {
     mockUser("B1", "moderate");
     const mutate = vi.fn((_input, options: { onSuccess: (session: { id: string }) => void }) => {
       options.onSuccess({ id: "s1" });
@@ -135,7 +135,7 @@ describe("OnboardingPage", () => {
     await user.click(screen.getByRole("button", { name: "Start session" }));
 
     expect(mutate).toHaveBeenCalledWith(
-      expect.objectContaining({ scenarioId: "coffee-order" }),
+      { scenarioId: "coffee-order" },
       expect.objectContaining({ onSuccess: expect.any(Function) }),
     );
     expect(navigateMock).toHaveBeenCalledWith("/session/s1");
